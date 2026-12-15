@@ -3,377 +3,300 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>sakuHUB | 公式コミュニティサイト</title>
+<title>S9 | OFFICIAL</title>
 <style>
   :root {
-    --bg: #0b0f19;
-    --card: #131b2e;
-    --card-border: #1f2d4d;
-    --accent-blue: #3b82f6;
-    --accent-red: #ef4444;
-    --text: #f1f5f9;
-    --muted: #94a3b8;
+    --bg: #07090e;
+    --surface: #0e131f;
+    --line: #1e293b;
+    --blue: #38bdf8;
+    --red: #f43f5e;
+    --text: #f8fafc;
+    --sub: #94a3b8;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.65;
-    padding-bottom: 85px;
-    background-image: radial-gradient(circle at 20% 10%, rgba(59, 130, 246, 0.14), transparent 40%),
-                      radial-gradient(circle at 80% 30%, rgba(239, 68, 68, 0.12), transparent 40%);
+    line-height: 1.7;
+    padding-bottom: 76px;
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.14), transparent 38%),
+      radial-gradient(circle at 85% 20%, rgba(244, 63, 94, 0.12), transparent 38%);
   }
-  header {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: rgba(11, 15, 25, 0.85);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--card-border);
-    padding: 14px 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .logo {
-    font-weight: 900;
-    font-size: 1.25rem;
-    letter-spacing: 1px;
-    background: linear-gradient(90deg, #60a5fa, #f87171);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  .badge {
-    font-size: 0.75rem;
-    padding: 3px 10px;
-    border-radius: 999px;
-    background: rgba(59, 130, 246, 0.15);
-    border: 1px solid rgba(59, 130, 246, 0.4);
-    color: #93c5fd;
-  }
-  .container {
-    max-width: 720px;
+  .wrap {
+    max-width: 680px;
     margin: 0 auto;
     padding: 0 16px;
   }
-  /* Hero / Welcome */
-  .hero {
-    text-align: center;
-    padding: 48px 16px 36px;
+  /* Top Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(7, 9, 14, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
   }
-  .welcome-tag {
-    display: inline-block;
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 2px;
-    color: #93c5fd;
-    margin-bottom: 10px;
-  }
-  .hero h1 {
-    font-size: 2rem;
-    font-weight: 900;
-    margin-bottom: 12px;
-  }
-  .hero p {
-    color: var(--muted);
-    font-size: 0.95rem;
-    max-width: 520px;
-    margin: 0 auto 26px;
-  }
-  .btn-main {
-    display: inline-block;
-    padding: 14px 32px;
-    border-radius: 12px;
-    font-weight: 800;
-    font-size: 1rem;
-    color: #fff;
-    text-decoration: none;
-    background: linear-gradient(135deg, var(--accent-blue), var(--accent-red));
-    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.35);
-    transition: transform 0.15s ease, opacity 0.15s ease;
-  }
-  .btn-main:active { transform: scale(0.97); }
-  /* Section */
-  section {
-    margin-top: 32px;
-  }
-  .sec-title {
-    font-size: 1.15rem;
-    font-weight: 800;
-    letter-spacing: 1px;
-    margin-bottom: 14px;
+  .topbar-inner {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 12px 16px;
     display: flex;
     align-items: center;
-    gap: 8px;
+    justify-content: space-between;
   }
-  .sec-title span {
-    background: linear-gradient(90deg, #60a5fa, #f87171);
+  .brand {
+    font-weight: 900;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, var(--blue), var(--red));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--card-border);
-    border-radius: 16px;
-    padding: 20px;
+  .status {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--blue);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    background: rgba(56, 189, 248, 0.1);
+    padding: 3px 9px;
+    border-radius: 999px;
   }
-  .about-text {
-    color: #cbd5e1;
-    font-size: 0.93rem;
+  /* Hero */
+  .hero {
+    padding: 52px 8px 36px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+  }
+  .code-label {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--red);
+    margin-bottom: 8px;
+  }
+  .hero h1 {
+    font-size: 2.2rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+  .hero p {
+    color: var(--sub);
+    font-size: 0.94rem;
+    margin-bottom: 24px;
+  }
+  .join-btn {
+    display: inline-block;
+    padding: 13px 26px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: #fff;
+    text-decoration: none;
+    background: linear-gradient(135deg, var(--blue), var(--red));
+  }
+  /* Blocks */
+  .block {
+    padding: 32px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .block-head {
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--blue);
+    margin-bottom: 6px;
+  }
+  .block-title {
+    font-size: 1.3rem;
+    font-weight: 900;
+    margin-bottom: 16px;
+  }
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+    color: #e2e8f0;
+    font-size: 0.92rem;
   }
   /* Rules */
-  .rule-list {
+  .rules {
     list-style: none;
-    display: flex;
-    flex-direction: column;
+    display: grid;
     gap: 10px;
   }
-  .rule-list li {
-    display: flex;
-    gap: 10px;
-    font-size: 0.92rem;
-    color: #e2e8f0;
-    background: rgba(15, 23, 42, 0.6);
-    padding: 10px 14px;
+  .rules li {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--red);
     border-radius: 10px;
-    border-left: 3px solid var(--accent-blue);
+    padding: 12px 14px;
+    font-size: 0.9rem;
   }
-  .rule-num {
-    font-weight: 800;
-    color: #60a5fa;
+  .rules strong {
+    color: var(--red);
+    margin-right: 6px;
   }
-  /* Menu Grid */
-  .menu-grid {
+  /* Features */
+  .features {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 12px;
   }
-  .menu-item {
-    background: var(--card);
-    border: 1px solid var(--card-border);
+  .feat {
+    background: var(--surface);
+    border: 1px solid var(--line);
     border-radius: 14px;
     padding: 16px;
   }
-  .menu-item h3 {
-    font-size: 1rem;
+  .feat h3 {
+    font-size: 0.98rem;
     margin-bottom: 6px;
-    color: #fff;
   }
-  .menu-item p {
-    font-size: 0.87rem;
-    color: var(--muted);
+  .feat p {
+    font-size: 0.86rem;
+    color: var(--sub);
   }
-  /* Links & Tools */
-  .link-list {
+  /* Partner Link */
+  .partner-card {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .link-btn {
-    display: flex;
-    justify-content: space-between;
     align-items: center;
-    background: rgba(15, 23, 42, 0.8);
-    border: 1px solid var(--card-border);
-    padding: 14px 16px;
-    border-radius: 12px;
-    color: #fff;
+    justify-content: space-between;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 18px;
     text-decoration: none;
-    font-weight: 700;
-    font-size: 0.93rem;
+    color: var(--text);
   }
-  .link-btn small {
+  .partner-card strong {
     display: block;
-    font-weight: 400;
-    font-size: 0.78rem;
-    color: var(--muted);
+    font-size: 0.98rem;
   }
-  .arrow {
-    color: #60a5fa;
+  .partner-card span {
+    font-size: 0.82rem;
+    color: var(--sub);
+  }
+  .go {
     font-weight: 900;
+    color: var(--blue);
+    font-size: 1.1rem;
   }
-  /* Copy Template Box */
-  .template-box {
-    background: #090d16;
-    border: 1px dashed #334155;
-    border-radius: 10px;
-    padding: 12px;
-    font-size: 0.85rem;
-    color: #e2e8f0;
-    white-space: pre-wrap;
-    margin: 12px 0;
-  }
-  .copy-btn {
-    width: 100%;
-    padding: 11px;
-    border: none;
-    border-radius: 10px;
-    font-weight: 700;
-    font-size: 0.9rem;
-    color: #fff;
-    background: #2563eb;
-    cursor: pointer;
-  }
-  .copy-btn.copied {
-    background: #16a34a;
-  }
-  /* Bottom Nav */
-  .bottom-nav {
+  /* Dock */
+  .dock {
     position: fixed;
-    bottom: 0;
     left: 0;
     right: 0;
-    background: rgba(11, 15, 25, 0.92);
+    bottom: 0;
+    z-index: 40;
+    background: rgba(7, 9, 14, 0.92);
     backdrop-filter: blur(10px);
-    border-top: 1px solid var(--card-border);
+    border-top: 1px solid var(--line);
+  }
+  .dock-inner {
+    max-width: 680px;
+    margin: 0 auto;
     display: flex;
     justify-content: space-around;
-    padding: 10px 0;
-    z-index: 50;
+    padding: 11px 8px;
   }
-  .bottom-nav a {
-    color: var(--muted);
+  .dock a {
+    color: var(--sub);
     text-decoration: none;
     font-size: 0.75rem;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 0.5px;
   }
-  .bottom-nav a:hover { color: #fff; }
+  .dock a:hover { color: var(--text); }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="logo">sakuHUB</div>
-  <div class="badge">OFFICIAL SITE</div>
-</header>
-
-<div class="container">
-
-  <!-- WELCOME -->
-  <div class="hero" id="home">
-    <div class="welcome-tag">✦ WELCOME ✦</div>
-    <h1>ようこそ、sakuHUB へ。</h1>
-    <p>ロブロックス雑談・Delta🔑サポート・オリジナルスクリプト＆Webサイト制作を行っているコミュニティの公式ポータルサイトです。</p>
-    <!-- ★ここに新しいLINEオープンチャットの招待URLを入れる -->
-    <a href="https://line.me/ti/g2/ここに招待IDを入れる" class="btn-main" target="_blank" rel="noopener">コミュニティに参加する</a>
-  </div>
-
-  <!-- ABOUT -->
-  <section id="about">
-    <h2 class="sec-title">☕ <span>ABOUT</span></h2>
-    <div class="card">
-      <p class="about-text">
-        <strong>sakuHUB</strong> は、管理人 <strong>saku</strong> と共同管理の <strong>NANOX</strong> で運営しているロブロックス＆制作系コミュニティです。<br><br>
-        普段はまったり雑談を中心に行いつつ、DeltaやJr(QT)の無料キーサポート、オリジナルスクリプト・Webサイトの制作依頼、各種ツールの導入案内を行っています。詐欺や荒らしは即BAN対応しているため、初心者でも安心して参加できます。
-      </p>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">S9</div>
+      <div class="status">ACTIVE</div>
     </div>
-  </section>
+  </header>
 
-  <!-- RULE -->
-  <section id="rule">
-    <h2 class="sec-title">⚠️ <span>RULE</span></h2>
-    <div class="card">
-      <ul class="rule-list">
-        <li><span class="rule-num">1</span><span>スパムメンション・過度な催促や連投はやめてください。</span></li>
-        <li><span class="rule-num">2</span><span>無断宣伝は禁止です（他オプ・Discord・SNS等の招待リンクやID投稿は即退会）。</span></li>
-        <li><span class="rule-num">3</span><span>質問やサポートを頼むときは、相手への口調やマナーに気をつけてください。</span></li>
-        <li><span class="rule-num">4</span><span>個人間の販売は自己責任で可能ですが、詐欺行為・持ち逃げ・乗っ取りは即BAN＆通報します。</span></li>
-        <li><span class="rule-num">5</span><span>LINEオープンチャット利用規約を守り、みんなが快適に過ごせるように心がけましょう。</span></li>
+  <main class="wrap">
+    <section class="hero" id="top">
+      <div class="code-label">// S9 PORTAL</div>
+      <h1>S9</h1>
+      <p>sakuが運営するコミュニティの案内ページ。雑談・キーサポート・制作やツール案内をまとめています。</p>
+      <!-- ★ここに新しいLINEオープンチャットの招待URLを入れてね -->
+      <a class="join-btn" href="https://line.me/ti/g2/ここに招待IDを入れる" target="_blank" rel="noopener">オプチャに参加する</a>
+    </section>
+
+    <section class="block" id="about">
+      <div class="block-head">01 / ABOUT</div>
+      <h2 class="block-title">S9について</h2>
+      <div class="panel">
+        S9はsakuが一人で運営しているコミュニティです。まったりした雑談を軸に、DeltaやJr(QT)の無料キーサポート、スクリプト・Webサイト制作の相談、導入関連の案内を行っています。
+      </div>
+    </section>
+
+    <section class="block" id="rules">
+      <div class="block-head">02 / RULES</div>
+      <h2 class="block-title">ルール</h2>
+      <ul class="rules">
+        <li><strong>01.</strong>荒らし、暴言、煽り、連投や過度な催促は禁止です。</li>
+        <li><strong>02.</strong>無断の宣伝や外部誘導は即退会対象です。</li>
+        <li><strong>03.</strong>個人間の販売は自己責任で可能ですが、詐欺・持ち逃げ・乗っ取りは厳禁です。</li>
+        <li><strong>04.</strong>相手を尊重したやり取りと、規約に沿った利用を心がけてください。</li>
       </ul>
+    </section>
+
+    <section class="block" id="activity">
+      <div class="block-head">03 / MENU</div>
+      <h2 class="block-title">やっていること</h2>
+      <div class="features">
+        <div class="feat">
+          <h3>雑談</h3>
+          <p>ロブロックスや日常の話題など、気軽に話せるメインスペース。</p>
+        </div>
+        <div class="feat">
+          <h3>無料キーサポート</h3>
+          <p>Delta / Jr(QT) 向けのキー取得サポートに対応。</p>
+        </div>
+        <div class="feat">
+          <h3>制作・開発</h3>
+          <p>スクリプトやWebサイト・ミニゲームなどの制作に対応。</p>
+        </div>
+        <div class="feat">
+          <h3>導入案内</h3>
+          <p>Deltaや各種ツールの導入手順・コマンド案内を整理。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="partner">
+      <div class="block-head">04 / LINK</div>
+      <h2 class="block-title">連携コミュニティ</h2>
+      <a class="partner-card" href="https://nn-nanox.com" target="_blank" rel="noopener">
+        <div>
+          <strong>NN（連携コミュニティ）</strong>
+          <span>nn-nanox.com</span>
+        </div>
+        <div class="go">→</div>
+      </a>
+    </section>
+  </main>
+
+  <nav class="dock">
+    <div class="dock-inner">
+      <a href="#top">TOP</a>
+      <a href="#about">ABOUT</a>
+      <a href="#rules">RULES</a>
+      <a href="#activity">MENU</a>
+      <a href="#partner">LINK</a>
     </div>
-  </section>
-
-  <!-- MENU -->
-  <section id="menu">
-    <h2 class="sec-title">🍰 <span>MENU</span></h2>
-    <div class="menu-grid">
-      <div class="menu-item">
-        <h3>💬 まったり雑談</h3>
-        <p>ロブロックスや日常の雑談がメイン！初心者や雑談だけの人も大歓迎です。</p>
-      </div>
-      <div class="menu-item">
-        <h3>🔑 無料キーサポート（saku）</h3>
-        <p>Delta / Jr(QT) のキー取得を無料でサポート！オプ内でsakuをメンションしてリンクを送ってね。</p>
-      </div>
-      <div class="menu-item">
-        <h3>❄️ 全スクリプトキー対応（NANOX）</h3>
-        <p>全スクリプト＆Deltaの個別キーサポートはNANOXが担当！オプ内でメンションして相談できます。</p>
-      </div>
-      <div class="menu-item">
-        <h3>🛠️ スクリプト・Web制作</h3>
-        <p>ロブロ用スクリプトやWebサイト・ミニゲームの制作依頼を受け付けています。</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- TOOLS & LINKS -->
-  <section id="links">
-    <h2 class="sec-title">🔗 <span>LINKS & TOOLS</span></h2>
-    <div class="card">
-      <div class="link-list">
-        <!-- ★それぞれのURLを実際のリンクに書き換えて使ってね -->
-        <a href="https://deltaexploits.gg/" class="link-btn" target="_blank" rel="noopener">
-          <div>📥 Delta 公式サイト<small>Android / iOS / Windows ダウンロード</small></div>
-          <span class="arrow">→</span>
-        </a>
-        <a href="#" class="link-btn" target="_blank" rel="noopener">
-          <div>📲 iOS版 Delta 直接インストール（直リン）<small>※URLを設定してください</small></div>
-          <span class="arrow">→</span>
-        </a>
-        <a href="#" class="link-btn" target="_blank" rel="noopener">
-          <div>✍️ KSign（iOS署名ツール）<small>※URLを設定してください</small></div>
-          <span class="arrow">→</span>
-        </a>
-        <a href="#" class="link-btn" target="_blank" rel="noopener">
-          <div>🔍 スクリプト検索サイト（酢昆布 制作）<small>英語のゲーム名でスクリプトを検索</small></div>
-          <span class="arrow">→</span>
-        </a>
-        <a href="https://nn-nanox.com" class="link-btn" target="_blank" rel="noopener">
-          <div>❄️ NANOX公式サーバーサイト（NN）<small>同盟・連携コミュニティ</small></div>
-          <span class="arrow">→</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- REQUEST TEMPLATE -->
-  <section id="request">
-    <h2 class="sec-title">📝 <span>制作依頼テンプレ</span></h2>
-    <div class="card">
-      <p style="font-size:0.88rem; color:var(--muted);">オプチャ内でスクリプトやサイト制作を依頼するときは、下のテンプレをコピーして使ってね。</p>
-      <div class="template-box" id="reqTemplate">saku 【制作依頼】
-種類：（スクリプト / サイト）
-内容：（作りたい機能やイメージを詳しく）</div>
-      <button class="copy-btn" id="copyBtn" onclick="copyTemplate()">テンプレをコピーする</button>
-    </div>
-  </section>
-
-</div>
-
-<nav class="bottom-nav">
-  <a href="#home">HOME</a>
-  <a href="#about">ABOUT</a>
-  <a href="#rule">RULE</a>
-  <a href="#menu">MENU</a>
-  <a href="#links">LINKS</a>
-</nav>
-
-<script>
-function copyTemplate() {
-  const text = document.getElementById('reqTemplate').innerText;
-  navigator.clipboard.writeText(text).then(() => {
-    const btn = document.getElementById('copyBtn');
-    btn.innerText = 'コピーしました！';
-    btn.classList.add('copied');
-    setTimeout(() => {
-      btn.innerText = 'テンプレをコピーする';
-      btn.classList.remove('copied');
-    }, 2000);
-  });
-}
-</script>
+  </nav>
 
 </body>
 </html>
