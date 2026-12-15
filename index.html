@@ -48,6 +48,18 @@
     align-items: center;
     justify-content: space-between;
   }
+  .brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+  }
   .brand {
     font-weight: 900;
     font-size: 1.2rem;
@@ -67,16 +79,26 @@
   }
   /* Hero */
   .hero {
-    padding: 52px 8px 36px;
-    text-align: left;
+    padding: 40px 8px 36px;
+    text-align: center;
     border-bottom: 1px solid var(--line);
+  }
+  .hero-emblem {
+    width: 148px;
+    height: 148px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 18px;
+    display: block;
+    box-shadow: 0 0 28px rgba(56, 189, 248, 0.25), 0 0 28px rgba(244, 63, 94, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.12);
   }
   .code-label {
     font-size: 0.78rem;
     font-weight: 800;
     letter-spacing: 2px;
     color: var(--red);
-    margin-bottom: 8px;
+    margin-bottom: 6px;
   }
   .hero h1 {
     font-size: 2.2rem;
@@ -93,7 +115,8 @@
   .hero p {
     color: var(--sub);
     font-size: 0.94rem;
-    margin-bottom: 24px;
+    max-width: 520px;
+    margin: 0 auto 24px;
   }
   .join-btn {
     display: inline-block;
@@ -225,13 +248,17 @@
 
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">S9</div>
+      <div class="brand-wrap">
+        <img src="logo.png" alt="S9" class="brand-icon">
+        <div class="brand">S9</div>
+      </div>
       <div class="status">ACTIVE</div>
     </div>
   </header>
 
   <main class="wrap">
     <section class="hero" id="top">
+      <img src="logo.png" alt="saku ロゴ" class="hero-emblem">
       <div class="code-label">// S9 PORTAL</div>
       <h1>S9</h1>
       <div class="room-sub">ロブロックス雑談＆Delta・スクリプト・サイト制作【saku】</div>
