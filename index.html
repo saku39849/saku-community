@@ -4,10 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>S9 | OFFICIAL</title>
+
+<!-- シェア用 OGP 設定（LINE / Discord / X など） -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://s9-community.vercel.app/">
+<meta property="og:site_name" content="S9 | OFFICIAL">
+<meta property="og:title" content="S9 | OFFICIAL PORTAL">
+<meta property="og:description" content="ロブロックス雑談＆Delta・スクリプト・サイト制作【saku】公式ポータル">
+<meta property="og:image" content="https://s9-community.vercel.app/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="S9 | OFFICIAL PORTAL">
+<meta name="twitter:description" content="ロブロックス雑談＆Delta・スクリプト・サイト制作【saku】公式ポータル">
+<meta name="twitter:image" content="https://s9-community.vercel.app/logo.png">
+
 <style>
   :root {
     --bg: #07090e;
     --surface: #0e131f;
+    --surface2: #141c2e;
     --line: #1e293b;
     --blue: #38bdf8;
     --red: #f43f5e;
@@ -47,6 +61,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 10px;
   }
   .brand-wrap {
     display: flex;
@@ -68,6 +83,11 @@
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
+  .top-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
   .status {
     font-size: 0.72rem;
     font-weight: 700;
@@ -76,6 +96,21 @@
     background: rgba(56, 189, 248, 0.1);
     padding: 3px 9px;
     border-radius: 999px;
+  }
+  .lang-btn {
+    background: var(--surface2);
+    color: var(--text);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: 0.15s;
+  }
+  .lang-btn:hover {
+    border-color: var(--red);
   }
   /* Hero */
   .hero {
@@ -312,7 +347,10 @@
         <img src="logo.png" alt="S9" class="brand-icon">
         <div class="brand">S9</div>
       </div>
-      <div class="status">ACTIVE</div>
+      <div class="top-right">
+        <div class="status">ACTIVE</div>
+        <button class="lang-btn" id="langToggle" type="button" onclick="toggleLang()">EN</button>
+      </div>
     </div>
   </header>
 
@@ -321,67 +359,67 @@
       <img src="logo.png" alt="saku ロゴ" class="hero-emblem">
       <div class="code-label">// S9 PORTAL</div>
       <h1>S9</h1>
-      <div class="room-sub">ロブロックス雑談＆Delta・スクリプト・サイト制作【saku】</div>
-      <p>sakuが主として案内・運営に携わるコミュニティのポータルページ。雑談・キーサポート・制作やツール案内をまとめています。</p>
-      <a class="join-btn" href="https://line.me/ti/g2/e8Sc4nUCbH5kzexZLSplmjF9kUQpNjAjLXmJKw?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener">オプチャに参加する</a>
+      <div class="room-sub" data-i18n="roomSub">ロブロックス雑談＆Delta・スクリプト・サイト制作【saku】</div>
+      <p data-i18n="heroDesc">sakuが主として案内・運営に携わるコミュニティのポータルページ。雑談・キーサポート・制作やツール案内をまとめています。</p>
+      <a class="join-btn" data-i18n="joinBtn" href="https://line.me/ti/g2/e8Sc4nUCbH5kzexZLSplmjF9kUQpNjAjLXmJKw?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener">オプチャに参加する</a>
     </section>
 
     <section class="block" id="about">
       <div class="block-head">01 / ABOUT</div>
-      <h2 class="block-title">S9について</h2>
-      <div class="panel">
+      <h2 class="block-title" data-i18n="aboutTitle">S9について</h2>
+      <div class="panel" data-i18n="aboutBody">
         S9はsakuを主軸に動くコミュニティ「ロブロックス雑談＆Delta・スクリプト・サイト制作【saku】」の案内ページです。まったりした雑談を中心に、DeltaやJr(QT)の無料キーサポート、スクリプト・Webサイト制作の相談、導入関連の案内を行っています。
       </div>
     </section>
 
     <section class="block" id="rules">
       <div class="block-head">02 / RULES</div>
-      <h2 class="block-title">ルール</h2>
+      <h2 class="block-title" data-i18n="rulesTitle">ルール</h2>
       <ul class="rules">
-        <li><strong>01.</strong>荒らし、暴言、煽り、連投や過度な催促は禁止です。</li>
-        <li><strong>02.</strong>無断の宣伝や外部誘導は即退会対象です。</li>
-        <li><strong>03.</strong>個人間の販売は自己責任で可能ですが、詐欺・持ち逃げ・乗っ取りは厳禁です。</li>
-        <li><strong>04.</strong>相手を尊重したやり取りと、規約に沿った利用を心がけてください。</li>
+        <li><strong>01.</strong><span data-i18n="rule1">荒らし、暴言、煽り、連投や過度な催促は禁止です。</span></li>
+        <li><strong>02.</strong><span data-i18n="rule2">無断の宣伝や外部誘導は即退会対象です。</span></li>
+        <li><strong>03.</strong><span data-i18n="rule3">個人間の販売は自己責任で可能ですが、詐欺・持ち逃げ・乗っ取りは厳禁です。</span></li>
+        <li><strong>04.</strong><span data-i18n="rule4">相手を尊重したやり取りと、規約に沿った利用を心がけてください。</span></li>
       </ul>
     </section>
 
     <section class="block" id="activity">
       <div class="block-head">03 / MENU</div>
-      <h2 class="block-title">やっていること</h2>
+      <h2 class="block-title" data-i18n="menuTitle">やっていること</h2>
       <div class="features">
         <div class="feat">
-          <h3>雑談</h3>
-          <p>ロブロックスや日常の話題など、気軽に話せるメインスペース。</p>
+          <h3 data-i18n="feat1Title">雑談</h3>
+          <p data-i18n="feat1Desc">ロブロックスや日常の話題など、気軽に話せるメインスペース。</p>
         </div>
         <div class="feat">
-          <h3>無料キーサポート</h3>
-          <p>Delta / Jr(QT) 向けのキー取得サポートに対応。</p>
+          <h3 data-i18n="feat2Title">無料キーサポート</h3>
+          <p data-i18n="feat2Desc">Delta / Jr(QT) 向けのキー取得サポートに対応。</p>
         </div>
         <div class="feat">
-          <h3>制作・開発</h3>
-          <p>スクリプトやWebサイト・ミニゲームなどの制作に対応。</p>
+          <h3 data-i18n="feat3Title">制作・開発</h3>
+          <p data-i18n="feat3Desc">スクリプトやWebサイト・ミニゲームなどの制作に対応。</p>
         </div>
         <div class="feat">
-          <h3>導入案内</h3>
-          <p>Deltaや各種ツールの導入手順・コマンド案内を整理。</p>
+          <h3 data-i18n="feat4Title">導入案内</h3>
+          <p data-i18n="feat4Desc">Deltaや各種ツールの導入手順・コマンド案内を整理。</p>
         </div>
       </div>
     </section>
 
     <section class="block" id="sites">
       <div class="block-head">04 / SITES</div>
-      <h2 class="block-title">サイト</h2>
+      <h2 class="block-title" data-i18n="sitesTitle">サイト</h2>
       <div class="sites-grid">
         <a class="site-card" href="https://s9-roblox-en.vercel.app/" target="_blank" rel="noopener">
           <span class="site-tag">UTILITY TOOL</span>
-          <h3>ロブロックス英語名変換</h3>
-          <p>日本語のゲーム名・URL・IDから本来の英語タイトルを画像付きで取得＆ワンタップコピー。</p>
+          <h3 data-i18n="site1Title">ロブロックス英語名変換</h3>
+          <p data-i18n="site1Desc">日本語のゲーム名・URL・IDから本来の英語タイトルを画像付きで取得＆ワンタップコピー。</p>
           <span class="site-url">s9-roblox-en.vercel.app →</span>
         </a>
         <a class="site-card card-red" href="https://casino-two-lyart.vercel.app/" target="_blank" rel="noopener">
           <span class="site-tag">MINI GAME</span>
-          <h3>sakuコイン カジノ</h3>
-          <p>ルーレット・スロット・ブラックジャックなどが遊べるS9ブラウザカジノ。</p>
+          <h3 data-i18n="site2Title">sakuコイン カジノ</h3>
+          <p data-i18n="site2Desc">ルーレット・スロット・ブラックジャックなどが遊べるS9ブラウザカジノ。</p>
           <span class="site-url">casino-two-lyart.vercel.app →</span>
         </a>
       </div>
@@ -389,10 +427,10 @@
 
     <section class="block" id="partner">
       <div class="block-head">05 / LINK</div>
-      <h2 class="block-title">連携コミュニティ</h2>
+      <h2 class="block-title" data-i18n="partnerTitle">連携コミュニティ</h2>
       <a class="partner-card" href="https://nn-nanox.com" target="_blank" rel="noopener">
         <div>
-          <strong>NN（連携コミュニティ）</strong>
+          <strong data-i18n="partnerName">NN（連携コミュニティ）</strong>
           <span>nn-nanox.com</span>
         </div>
         <div class="go">→</div>
@@ -410,6 +448,89 @@
       <a href="#partner">LINK</a>
     </div>
   </nav>
+
+<script>
+  const TEXTS = {
+    ja: {
+      btn: "EN",
+      roomSub: "ロブロックス雑談＆Delta・スクリプト・サイト制作【saku】",
+      heroDesc: "sakuが主として案内・運営に携わるコミュニティのポータルページ。雑談・キーサポート・制作やツール案内をまとめています。",
+      joinBtn: "オプチャに参加する",
+      aboutTitle: "S9について",
+      aboutBody: "S9はsakuを主軸に動くコミュニティ「ロブロックス雑談＆Delta・スクリプト・サイト制作【saku】」の案内ページです。まったりした雑談を中心に、DeltaやJr(QT)の無料キーサポート、スクリプト・Webサイト制作の相談、導入関連の案内を行っています。",
+      rulesTitle: "ルール",
+      rule1: "荒らし、暴言、煽り、連投や過度な催促は禁止です。",
+      rule2: "無断の宣伝や外部誘導は即退会対象です。",
+      rule3: "個人間の販売は自己責任で可能ですが、詐欺・持ち逃げ・乗っ取りは厳禁です。",
+      rule4: "相手を尊重したやり取りと、規約に沿った利用を心がけてください。",
+      menuTitle: "やっていること",
+      feat1Title: "雑談",
+      feat1Desc: "ロブロックスや日常の話題など、気軽に話せるメインスペース。",
+      feat2Title: "無料キーサポート",
+      feat2Desc: "Delta / Jr(QT) 向けのキー取得サポートに対応。",
+      feat3Title: "制作・開発",
+      feat3Desc: "スクリプトやWebサイト・ミニゲームなどの制作に対応。",
+      feat4Title: "導入案内",
+      feat4Desc: "Deltaや各種ツールの導入手順・コマンド案内を整理。",
+      sitesTitle: "サイト",
+      site1Title: "ロブロックス英語名変換",
+      site1Desc: "日本語のゲーム名・URL・IDから本来の英語タイトルを画像付きで取得＆ワンタップコピー。",
+      site2Title: "sakuコイン カジノ",
+      site2Desc: "ルーレット・スロット・ブラックジャックなどが遊べるS9ブラウザカジノ。",
+      partnerTitle: "連携コミュニティ",
+      partnerName: "NN（連携コミュニティ）"
+    },
+    en: {
+      btn: "JP",
+      roomSub: "Roblox Chat & Delta / Script / Web Dev [saku]",
+      heroDesc: "Official portal for the community hosted by saku. Casual chat, free key support, script & web development, and tool guides all in one place.",
+      joinBtn: "Join OpenChat",
+      aboutTitle: "About S9",
+      aboutBody: "S9 is the official guide page for the LINE OpenChat community led by saku. We focus on casual Roblox chat, free key support for Delta and Jr(QT), script and website creation, and setup guides.",
+      rulesTitle: "Rules",
+      rule1: "No trolling, harassment, spam, or excessive begging.",
+      rule2: "Unauthorized promotion or external links will result in immediate removal.",
+      rule3: "Peer-to-peer trading is at your own risk. Scamming or account hijacking is strictly forbidden.",
+      rule4: "Please respect others and follow platform guidelines.",
+      menuTitle: "What We Do",
+      feat1Title: "Casual Chat",
+      feat1Desc: "A chill main space to talk about Roblox and everyday topics.",
+      feat2Title: "Free Key Support",
+      feat2Desc: "Assistance with getting keys for Delta and Jr(QT).",
+      feat3Title: "Development",
+      feat3Desc: "Support and requests for Roblox scripts, websites, and mini-games.",
+      feat4Title: "Setup Guides",
+      feat4Desc: "Clear installation steps and bot command guides for Delta and tools.",
+      sitesTitle: "Sites",
+      site1Title: "Roblox English Title Converter",
+      site1Desc: "Convert Japanese game names, URLs, or IDs into official English titles with thumbnails and one-tap copy.",
+      site2Title: "saku Coin Casino",
+      site2Desc: "S9 browser casino featuring Roulette, Slots, Blackjack, and more.",
+      partnerTitle: "Partner Community",
+      partnerName: "NN (Partner Community)"
+    }
+  };
+
+  let currentLang = localStorage.getItem("s9_lang") || "ja";
+
+  function applyLang(lang) {
+    currentLang = TEXTS[lang] ? lang : "ja";
+    document.documentElement.lang = currentLang;
+    const dict = TEXTS[currentLang];
+    document.getElementById("langToggle").textContent = dict.btn;
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const key = el.getAttribute("data-i18n");
+      if (dict[key]) el.textContent = dict[key];
+    });
+    localStorage.setItem("s9_lang", currentLang);
+  }
+
+  function toggleLang() {
+    applyLang(currentLang === "ja" ? "en" : "ja");
+  }
+
+  applyLang(currentLang);
+</script>
 
 </body>
 </html>
