@@ -191,6 +191,66 @@
     font-size: 0.86rem;
     color: var(--sub);
   }
+  /* Sites */
+  .sites-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .site-card {
+    display: block;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--blue);
+    border-radius: 14px;
+    padding: 16px;
+    text-decoration: none;
+    color: var(--text);
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .site-card.card-red {
+    border-left-color: var(--red);
+  }
+  .site-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--blue);
+  }
+  .site-card.card-red:hover {
+    border-color: var(--red);
+  }
+  .site-tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    padding: 2px 7px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--blue);
+  }
+  .card-red .site-tag {
+    background: rgba(244, 63, 94, 0.14);
+    color: var(--red);
+  }
+  .site-card h3 {
+    font-size: 1rem;
+    font-weight: 900;
+    margin-bottom: 5px;
+  }
+  .site-card p {
+    font-size: 0.84rem;
+    color: var(--sub);
+    margin-bottom: 10px;
+  }
+  .site-url {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--blue);
+  }
+  .card-red .site-url {
+    color: var(--red);
+  }
   /* Partner Link */
   .partner-card {
     display: flex;
@@ -308,8 +368,27 @@
       </div>
     </section>
 
+    <section class="block" id="sites">
+      <div class="block-head">04 / SITES</div>
+      <h2 class="block-title">サイト</h2>
+      <div class="sites-grid">
+        <a class="site-card" href="https://s9-roblox-en.vercel.app/" target="_blank" rel="noopener">
+          <span class="site-tag">UTILITY TOOL</span>
+          <h3>ロブロックス英語名変換</h3>
+          <p>日本語のゲーム名・URL・IDから本来の英語タイトルを画像付きで取得＆ワンタップコピー。</p>
+          <span class="site-url">s9-roblox-en.vercel.app →</span>
+        </a>
+        <a class="site-card card-red" href="https://casino-two-lyart.vercel.app/" target="_blank" rel="noopener">
+          <span class="site-tag">MINI GAME</span>
+          <h3>sakuコイン カジノ</h3>
+          <p>ルーレット・スロット・ブラックジャックなどが遊べるS9ブラウザカジノ。</p>
+          <span class="site-url">casino-two-lyart.vercel.app →</span>
+        </a>
+      </div>
+    </section>
+
     <section class="block" id="partner">
-      <div class="block-head">04 / LINK</div>
+      <div class="block-head">05 / LINK</div>
       <h2 class="block-title">連携コミュニティ</h2>
       <a class="partner-card" href="https://nn-nanox.com" target="_blank" rel="noopener">
         <div>
@@ -327,6 +406,7 @@
       <a href="#about">ABOUT</a>
       <a href="#rules">RULES</a>
       <a href="#activity">MENU</a>
+      <a href="#sites">SITES</a>
       <a href="#partner">LINK</a>
     </div>
   </nav>
